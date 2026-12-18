@@ -12,6 +12,9 @@ load_dotenv()
 
 MCP_SERVER_DIR = Path(__file__).resolve().parent.parent / "chatbot-mcp"
 
+# Maximum LLM round trips per query: stops a model that keeps calling tools
+MAX_ITERATIONS = 10
+
 class MCP_ChatBot:
     def __init__(self):
         self.session: ClientSession = None
@@ -28,7 +31,13 @@ class MCP_ChatBot:
             tools=self.available_tools,
             messages=messages)
         process_query = True
+        iterations = 0
         while process_query:
+            iterations += 1
+            if iterations > MAX_ITERATIONS:
+                print(f"\nStopped: the model kept calling tools for more than {MAX_ITERATIONS} rounds.")
+                break
+
             assistant_content = list(response.content)
 
             for content in response.content:

@@ -40,7 +40,7 @@ Type a query, `quit` to leave, or press `Ctrl+C` / `Ctrl+D`.
 
 `main.py` holds the whole client: `MCP_ChatBot` (`process_query`, `chat_loop`, `connect_to_server_and_run`) and the `main` entry point. The server folder is resolved relative to this file.
 
-A query that needs a tool runs like this; the last four steps repeat until the model answers with text only:
+A query that needs a tool runs like this; the last four steps repeat until the model answers with text only, or stop after `MAX_ITERATIONS` (10) rounds:
 
 ```mermaid
 sequenceDiagram

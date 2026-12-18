@@ -27,7 +27,7 @@ Terminal chatbot that answers questions about arXiv papers by calling tools on a
 graph LR
     root(("repo root")) --> client["chatbot/<br/>MCP client"]
     root --> server["chatbot-mcp/<br/>MCP server"]
-    root --> docs["README.md<br/>AGENTS.md<br/>CLAUDE.md<br/>.gitignore"]
+    root --> docs["README.md<br/>AGENTS.md<br/>CLAUDE.md<br/>LICENSE<br/>.github/dependabot.yml<br/>.gitignore"]
 
     client --> cmain["main.py<br/>entry point"]
     client --> cenv[".env<br/>API key and URL"]

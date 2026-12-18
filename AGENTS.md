@@ -9,9 +9,12 @@ chatbot/            MCP client (.venv, uv.lock)
 chatbot-mcp/        MCP server (.venv, uv.lock)
   main.py           entry point: chatbot-mcp = main:main
   papers/           cache written by search_papers (git-ignored)
+.github/
+  dependabot.yml    weekly dependency update pull requests
 .gitignore
 AGENTS.md
 CLAUDE.md
+LICENSE             MIT
 README.md
 ```
 

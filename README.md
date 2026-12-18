@@ -1,4 +1,4 @@
-# chatbot
+# chatbot-sample
 
 ![Python](https://img.shields.io/badge/python-3.15%2B-3670A0?style=for-the-badge&logo=python&logoColor=FFD43B)
 ![uv](https://img.shields.io/badge/uv-DE5FE9?style=for-the-badge&logo=uv&logoColor=white)

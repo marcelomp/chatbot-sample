@@ -24,7 +24,7 @@ uv run chatbot-mcp
 The server speaks MCP on stdin and stdout and is normally started by the client. To try it by hand:
 
 ```bash
-npx @modelcontextprotocol/inspector uv run chatbot-mcp
+npx @modelcontextprotocol/inspector@2.19.0 uv run chatbot-mcp
 ```
 
 Run it from this folder: results are cached in `papers/<topic>/papers_info.json`, relative to the working directory.

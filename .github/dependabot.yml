@@ -1,0 +1,10 @@
+version: 2
+updates:
+  - package-ecosystem: uv
+    directories:
+      - /chatbot
+      - /chatbot-mcp
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(deps)"

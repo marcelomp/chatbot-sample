@@ -1,6 +1,7 @@
 import arxiv
 import json
 import os
+import sys
 from pathlib import Path
 from typing import List
 from fastmcp import FastMCP
@@ -85,7 +86,7 @@ def search_papers(topic: str, max_results: int = 5) -> List[str]:
     with open(file_path, "w") as json_file:
         json.dump(papers_info, json_file, indent=2)
     
-    print(f"Results are saved in: {file_path}")
+    print(f"Results are saved in: {file_path}", file=sys.stderr)
     
     return paper_ids
 
@@ -114,7 +115,7 @@ def extract_info(paper_id: str) -> str:
                         if paper_id in papers_info:
                             return json.dumps(papers_info[paper_id], indent=2)
                 except (FileNotFoundError, json.JSONDecodeError) as e:
-                    print(f"Error reading {file_path}: {str(e)}")
+                    print(f"Error reading {file_path}: {str(e)}", file=sys.stderr)
                     continue
     
     return f"There's no saved information related to paper {paper_id}."

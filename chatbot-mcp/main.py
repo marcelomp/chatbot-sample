@@ -46,6 +46,9 @@ def search_papers(topic: str, max_results: int = 5) -> List[str]:
     if len(topic) > MAX_TOPIC_LENGTH:
         raise ValueError(f"topic must have at most {MAX_TOPIC_LENGTH} characters")
 
+    if not topic.strip():
+        raise ValueError("topic must not be empty or whitespace only")
+
     client = arxiv.Client()
 
     search = arxiv.Search(
@@ -97,7 +100,9 @@ def extract_info(paper_id: str) -> str:
     Returns:
         JSON string with paper information if found, error message if not found
     """
- 
+    if not os.path.isdir(PAPER_DIR):
+        return f"There's no saved information related to paper {paper_id}."
+
     for item in os.listdir(PAPER_DIR):
         item_path = os.path.join(PAPER_DIR, item)
         if os.path.isdir(item_path):
